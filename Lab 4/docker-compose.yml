@@ -1,0 +1,19 @@
+services:
+  redis:
+    image: redis:7-alpine
+
+  api:
+    build: ./api
+    ports:
+      - "5000:5000"
+    depends_on:
+      - redis
+
+  worker:
+    build: ./worker
+    depends_on:
+      - redis
+    restart: on-failure
+    stop_grace_period: 1m
+    deploy:
+      replicas: 3
